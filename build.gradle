@@ -127,6 +127,10 @@ allprojects {
         // Security: minimum version floors for CVE-patched transitive dependencies that the
         // Spring Boot BOM does not manage.
         constraints {
+            // Security: CVE-2026-59171 is fixed in org.json:json 20260719.
+            implementation('org.json:json:20260719') {
+                because 'CVE-2026-59171: bound resource use when parsing long numeric values'
+            }
             implementation('org.apache.tika:tika-core:3.2.2') {
                 because 'CVE-2025-66516: tika-parser-pdf-module vulnerability'
             }

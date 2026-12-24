@@ -69,10 +69,10 @@ ext {
     revSpock = '2.4-groovy-5.0'
     revSpotifyCompletableFutures = '0.3.3'
     revTestContainer = '1.21.4'
-    // amqp-client is BOM-managed (rabbit-amqp-client.version); the Spring Boot 4.1 BOM pins 5.30.0,
-    // which carries CVE-2026-63337 / CVE-2026-69219 / CVE-2026-69220. 5.35.0 clears all three.
-    // The override that actually forces this into the shaded jar lives in springboot-bom-overrides.gradle.
-    revAmqpClient = '5.35.0'
+    // Security: CVE-2026-106122 is fixed in 5.36.0 and CVE-2026-106121 in 5.36.1.
+    // 5.36.1 is not resolvable from Maven Central; 5.37.1 is published and newer than both
+    // fixed versions. The BOM-managed version is applied by springboot-bom-overrides.gradle.
+    revAmqpClient = '5.37.1'
     revElasticSearch7 = '7.17.29'
     revElasticSearch8 = '8.19.11'
     revCodec = '1.15'
@@ -87,7 +87,8 @@ ext {
     mongodb = '4.11.0'
     pgVector = '0.1.4'
     sqliteJdbc = '3.49.0.0'
-    revMCP = '1.0.0'
+    // Security: CVE-2026-34237 is fixed in mcp-core 1.0.1.
+    revMCP = '1.0.1'
     revCommonsCompress = '1.26.1'
     pinecone = '3.0.0'
     revFlexmark = '0.64.8'

@@ -93,7 +93,8 @@ FROM eclipse-temurin:25-jre-alpine AS runtime
 
 LABEL maintainer="Orkes OSS <oss@orkes.io>"
 
-RUN apk add --no-cache nginx ca-certificates \
+RUN apk -U upgrade --no-cache \
+    && apk add --no-cache nginx ca-certificates \
     && rm -f /etc/nginx/http.d/default.conf \
     && mkdir -p /run/nginx
 

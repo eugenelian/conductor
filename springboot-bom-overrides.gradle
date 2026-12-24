@@ -24,6 +24,11 @@
 // overridden back down to the BOM version by the dependency-management plugin.
 ext['rabbit-amqp-client.version'] = revAmqpClient
 
+// Security: upgrade the entire BOM-managed OpenTelemetry family together. Overriding only
+// opentelemetry-api breaks runtime compatibility with the SDK's internal API references.
+// CVE-2026-118259 is fixed in OpenTelemetry 1.67.0.
+ext['opentelemetry.version'] = '1.67.0'
+
 // Security: the Boot 4.1 BOM pins Tomcat 11.0.24, which still carries CVE-2026-65182 /
 // CVE-2026-65905 / CVE-2026-68525 (digest-auth, FORM-auth and security-constraint bypass) plus
 // CVE-2026-65637. 11.0.25 clears all four.
