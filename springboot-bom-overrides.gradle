@@ -27,7 +27,13 @@ ext['rabbit-amqp-client.version'] = revAmqpClient
 // Security: the Boot 4.1 BOM pins Tomcat 11.0.24, which still carries CVE-2026-65182 /
 // CVE-2026-65905 / CVE-2026-68525 (digest-auth, FORM-auth and security-constraint bypass) plus
 // CVE-2026-65637. 11.0.25 clears all four.
-ext['tomcat.version'] = '11.0.25'
+// CVE-2026-118028 and subsequent Tomcat 11 security fixes require 11.0.30.
+ext['tomcat.version'] = '11.0.30'
+
+// Security: Kafka 4.2.1 is affected by broker request-parsing vulnerabilities including
+// CVE-2026-111115, CVE-2026-111108 and CVE-2026-110985. Conductor uses Kafka clients, not a broker,
+// but keeping the client dependency on the fixed release removes the vulnerable version.
+ext['kafka.version'] = '4.2.2'
 
 // Security: the Boot 4.1 BOM ships Jackson 3 at 3.1.5 and the Jackson 2 compatibility line at
 // 2.21.5. Both are hit by CVE-2026-68497 / CVE-2026-89407 / CVE-2026-89425 / CVE-2026-91776 /
